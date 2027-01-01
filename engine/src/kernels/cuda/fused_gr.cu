@@ -1919,9 +1919,6 @@ bool launch_v70(const GrMulti& m, cudaStream_t st, unsigned long long* stamp_buf
     }
 }
 #endif
-#if defined(STRATA_HIP_GFX906)
-#include "gfx906_hc_dec.cuh"
-#endif
 // v70 = false: never the STRATA_GR_V70 read (fused_gr_selftest's default-read sets)
 void launch_multi(const GrMulti& m, int variant, cudaStream_t st, unsigned long long* stamp_buf, int stamp_i0,
                   bool v70 = true, bool g906_ok = true) {

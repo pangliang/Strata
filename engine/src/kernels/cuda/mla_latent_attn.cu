@@ -848,7 +848,6 @@ __global__ void __launch_bounds__(kThreads) mla_fast_kernel(const DevArgs a) {
 }
 
 #include "mla_latent_attn_tc.inc"
-#include "mla_latent_attn_wmma.inc"
 
 // ---------------------------------------------------------------------------------------------------------------- generic kernel
 __device__ __forceinline__ float ld_lat(const DevArgs& a, int64_t pr, int i) {
