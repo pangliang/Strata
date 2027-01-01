@@ -229,7 +229,7 @@ class MacMinimumOs(unittest.TestCase):
         app = json.loads((ROOT.parent / "app" / "desktop" / "src-tauri" / "tauri.conf.json").read_text(encoding="utf-8"))
         floor = ".".join(map(str, binary_deps.MAC_MIN_OS))
         self.assertEqual(app["bundle"]["macOS"]["minimumSystemVersion"], floor)
-        for cmake in ("engine/metal/CMakeLists.txt", "terminal/tools/vision/CMakeLists.txt"):
+        for cmake in ("terminal/tools/vision/CMakeLists.txt",):
             self.assertIn(f'CMAKE_OSX_DEPLOYMENT_TARGET "{floor}"', (ROOT.parent / cmake).read_text(encoding="utf-8"), cmake)
 
     def test_the_packager_refuses_a_macos_engine_built_for_a_newer_macos(self):

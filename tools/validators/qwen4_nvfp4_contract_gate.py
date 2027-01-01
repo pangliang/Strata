@@ -166,24 +166,7 @@ def audit(repo: Path) -> tuple[list[str], list[str]]:
         if p.exists():
             check(EM_DASH not in read_text(p), f"{rel} contains forbidden em-dash (U+2014)")
 
-    # 10. Metal kStubManifest matches engine/metal/src/engine/stubs*.cpp 1:1.
-    mp_path = repo / "engine/src/backends/metal/provider.hpp"
-    mp_text = read_text(mp_path)
-    m_man = re.search(r"kStubManifest\s*\{\{(.*?)\}\};", mp_text, re.S)
-    check(m_man is not None, "metal/provider.hpp missing kStubManifest array")
-    if m_man is not None:
-        manifest_paths = set(re.findall(r'"(engine/metal/src/engine/stubs[^"]*\.cpp)"', m_man.group(1)))
-        disk_paths = {
-            f"engine/metal/src/engine/{p.name}"
-            for p in (repo / "engine/metal/src/engine").glob("stubs*.cpp")
-        }
-        missing_in_manifest = sorted(disk_paths - manifest_paths)
-        missing_on_disk = sorted(manifest_paths - disk_paths)
-        check(
-            not missing_in_manifest and not missing_on_disk,
-            f"Metal kStubManifest out of sync with disk: missing_in_manifest={missing_in_manifest} "
-            f"missing_on_disk={missing_on_disk}",
-        )
+    # 10. (slim-4070ti: the Metal kStubManifest check is removed with the Metal backend.)
 
     # 11. Every header under backends/ and execution/ mentioning DeviceCapabilities pushes the macro.
     dc_headers = sorted(
@@ -228,8 +211,6 @@ def audit(repo: Path) -> tuple[list[str], list[str]]:
         "engine/include/strata/scheduler/admission.hpp",
         "engine/include/strata/quant/nvfp4_math.hpp",
         "engine/include/strata/quant/nvfp4_recipe.hpp",
-        "engine/src/backends/metal/provider.hpp",
-        "engine/src/core/metal_provider_test.cpp",
         "engine/src/core/nv_defaults.cpp",
         "engine/src/core/nv_defaults_test.cpp",
         "engine/tests/core/nvfp4_recipe_test.cpp",

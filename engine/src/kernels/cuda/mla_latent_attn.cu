@@ -849,6 +849,16 @@ __global__ void __launch_bounds__(kThreads) mla_fast_kernel(const DevArgs a) {
 
 #include "mla_latent_attn_tc.inc"
 
+// slim-4070ti: the AMD WMMA kernel (mla_latent_attn_wmma.inc) is removed.  In non-HIP builds that include
+// provided an empty stub kernel and this smem size; keep both so the kVarWmma path compiles identically
+// (the kF16x2 cache type never reaches a real WMMA kernel in a CUDA build).
+__global__ void mla_wmma_kernel(const DevArgs) {}
+constexpr size_t mw_smem_bytes() {
+    constexpr int kMwCS = kW + 8;   // smem row stride of a key tile plane (halves): 584
+    constexpr int kMwPS = 24;       // smem row stride of P (halves)
+    return static_cast<size_t>(2) * 16 * kMwCS * 2 + 8 * 16 * 16 * 4 + static_cast<size_t>(2) * 16 * kMwPS * 2 + (16 + 32) * 4 + 64;
+}
+
 // ---------------------------------------------------------------------------------------------------------------- generic kernel
 __device__ __forceinline__ float ld_lat(const DevArgs& a, int64_t pr, int i) {
     if (a.type == 0) return __ldg(static_cast<const float*>(a.lat) + pr * a.lat_stride + i);

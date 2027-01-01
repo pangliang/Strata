@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HELPER = ROOT.parent / "tools" / "packaging" / "engine_targets.sh"
-SCRIPTS = {"tools/packaging/build_cuda_linux.sh": "cmake", "engine/spark/build_engine.sh": '"$cmake"'}
+SCRIPTS = {"tools/packaging/build_cuda_linux.sh": "cmake"}
 
 FAKE_CMAKE = """#!/bin/sh
 echo "$*" >> "$FAKE_ARGS"

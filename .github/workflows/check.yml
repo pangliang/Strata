@@ -35,8 +35,6 @@ on:
       - tools/docker/**
       - app/host/**
       - app/desktop/**
-      - engine/metal/**
-      - engine/sycl/**
   pull_request:
     paths:
       - .github/workflows/check.yml
@@ -66,8 +64,6 @@ on:
       - tools/docker/**
       - app/host/**
       - app/desktop/**
-      - engine/metal/**
-      - engine/sycl/**
   workflow_dispatch:
 
 permissions:

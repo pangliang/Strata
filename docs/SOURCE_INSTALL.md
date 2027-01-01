@@ -81,11 +81,10 @@ cmake -S engine -B build -DCMAKE_BUILD_TYPE=Release -DSTRATA_ENABLE_CUDA=ON -DCM
 cmake --build build --target strata -j8
 ```
 
-`native` builds for the GPUs in this PC. Name the card instead for another one: `75` (RTX 20), `86` (RTX 30), `89` (RTX 40),
-`120` (RTX 50), or a list such as `"86;120"`. Without the option the build is for RTX 50 only and the configure step says so.
+`native` builds for the GPUs in this PC. This branch targets the RTX 40 series: name `89` (or leave the preset's
+default `89-real`). Without the option the build is for sm_89 and the configure step says so.
 
-Run against the resulting binary and the matching model config. Use the build instructions for
-[HIP](AMD_HIP.md), [SYCL](INTEL_ARC.md) or [Metal](MAC.md) when changing those backends.
+Run against the resulting binary and the matching model config.
 Follow [contribution validation requirements](../.github/CONTRIBUTING.md) before requesting review.
 
 For the Terminal monitor from a checkout:
@@ -95,26 +94,9 @@ For the Terminal monitor from a checkout:
 STRATA_PYTHON="$PWD/.venv/bin/python3" terminal/bin/strata monitor --url http://127.0.0.1:8080
 ```
 
-## From source: Mac
+## Mac, AMD and Intel cards
 
-Use an Apple Silicon Mac with macOS 15 or newer (on macOS 15 the Qwen engine reads prompts about 10x more slowly than on macOS 26; see [MAC.md](MAC.md#limits-this-version)). Install Apple's Command Line Tools once:
-
-```bash
-xcode-select --install
-```
-
-Then run `./setup.sh` in the source folder. macOS uses its own setup implementation and builds the Metal engine;
-its options and model preparation differ from Windows/Linux. Read [MAC.md](MAC.md#install) and
-`./setup.sh --help`. The released app and Terminal do not require a compiler.
-
-## AMD cards
-
-Use `START-HERE.bat` on Windows or `./setup.sh` on Linux. Source setup detects supported Radeon cards;
-`--backend hip` selects HIP explicitly on a mixed-vendor PC. Build dependencies, architecture support and
-measurements are in [AMD_HIP.md](AMD_HIP.md). Ryzen AI Max uses the [Strix Halo guide](STRIX_HALO.md).
-
-Do not assume every AMD card, quantization or feature has been validated. Follow the exact backend guide.
-Intel Arc is a separate Linux SYCL path with its own [model preparation instructions](INTEL_ARC.md).
+Not supported by this branch (`slim-4070ti`): the Metal, HIP and SYCL engines are removed from the tree.
 
 ## Two or three cards
 

@@ -1,5 +1,11 @@
 # AGENTS.md
 
+> **Branch note (`slim-4070ti`):** this branch is a slimmed tree for the RTX 40 series (NVIDIA Ada,
+> sm_89). The AMD (HIP), Intel (SYCL) and Apple (Metal) backends, the DGX Spark path and the
+> non-sm_89 NVIDIA architecture code are removed. Only the CUDA engine builds
+> (`cuda-compile` preset, sm_89). Statements below about AMD/Intel/Apple/Metal hardware, the
+> `hip-compile` / `cmake-metal` check steps and DGX Spark do not apply here.
+
 Version 0.2.48, engine 0.1.100. Shipped public model families (in priority order)
 are **Qwen4-35B-A3B** (`q4_lite`), **Mistral 5 NemoChonk-Nano-95B-A7B** (`nemochonk`),
 **Qwen3.8-Flash-Next** (carried `strata-engine`), **Tencent Hy4.1-Flash** (`hy4`, dual-target
