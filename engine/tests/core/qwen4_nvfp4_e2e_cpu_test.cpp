@@ -10,9 +10,6 @@
 #include "strata/quant/dequant.hpp"
 #include "strata/quant/nvfp4_math.hpp"
 #include "backends/cuda/provider.hpp"
-#include "backends/hip/provider.hpp"
-#include "backends/metal/provider.hpp"
-#include "backends/sycl/provider.hpp"
 
 #include <cmath>
 #include <cstdint>
@@ -86,34 +83,7 @@ backends::ProviderContract cuda_contract(int cc, int sms) {
     return cuda_provider::to_provider_contract(prof);
 }
 
-backends::ProviderContract hip_contract(const char* arch, int code) {
-    hip_provider::DeviceSnapshot snap{};
-    snap.gcn_arch = arch;
-    snap.name = arch;
-    snap.processors = 96;
-    snap.warp_size = 32;
-    snap.memory_bytes = 24ull << 30;
-    snap.reported_code = code;
-    return hip_provider::to_provider_contract(snap);
-}
-
-backends::ProviderContract sycl_contract(const char* target) {
-    sycl_provider::DeviceSnapshot snap{};
-    snap.target_name = target;
-    snap.xe_cores = 20;
-    snap.subgroup_size = 16;
-    snap.memory_bytes = 12ull << 30;
-    return sycl_provider::to_provider_contract(snap);
-}
-
-backends::ProviderContract metal_contract() {
-    metal_provider::DeviceSnapshot snap{};
-    snap.chip_name = "apple-m4-max";
-    snap.gpu_cores = 40;
-    snap.phys_bytes = 128ull << 30;
-    snap.working_set_bytes = 96ull << 30;
-    return metal_provider::to_provider_contract(snap);
-}
+// slim-4070ti: the HIP / SYCL / Metal provider contracts are removed with those backends.
 
 } // namespace
 
@@ -126,10 +96,6 @@ int main() {
     // 2. Backend matrix via compile_engine().
     const auto sm120 = cuda_contract(120, 170);
     const auto sm100 = cuda_contract(100, 160);
-    const auto gfx1100 = hip_contract("gfx1100", 1100);
-    const auto gfx1201 = hip_contract("gfx1201", 1201);
-    const auto bmg21 = sycl_contract("bmg-g21");
-    const auto m4max = metal_contract();
 
     // sm_120 calibrated -> nvfp4_w4a4_tc
     const auto ce_sm120_cal = compile_engine(make_spec(sm120, fx, models::qwen4::kDescriptor, w4a4_settings));
@@ -156,26 +122,7 @@ int main() {
     CHECK(!ce_sm100.all_layers_calibrated_w4a4);
     CHECK(ce_sm100.prefill_for(0)->kind == PrefillExpertKind::fused_int8);
 
-    // HIP gfx1100 -> fused_int8 (WMMA W4A8); HIP gfx1201 -> fallback_reference
-    const auto ce_gfx11 = compile_engine(make_spec(gfx1100, fx, models::qwen4::kDescriptor, w4a4_settings, false));
-    CHECK(ce_gfx11.ok());
-    CHECK(ce_gfx11.prefill_for(0)->kind == PrefillExpertKind::fused_int8);
-
-    const auto ce_gfx12 = compile_engine(make_spec(gfx1201, fx, models::qwen4::kDescriptor, w4a4_settings, false));
-    CHECK(ce_gfx12.ok());
-    CHECK(ce_gfx12.prefill_for(0)->kind == PrefillExpertKind::fallback_reference);
-
-    // SYCL bmg-g21 -> fallback_reference for prefill, decode still allowed
-    const auto ce_bmg = compile_engine(make_spec(bmg21, fx, models::qwen4::kDescriptor, w4a4_settings, false));
-    CHECK(ce_bmg.ok());
-    CHECK(ce_bmg.prefill_for(0)->kind == PrefillExpertKind::fallback_reference);
-    const auto bmg_dec = prepare_decode_window(ce_bmg, {8, 1, false, false});
-    CHECK(bmg_dec.valid && bmg_dec.at(0, 0)->dispatch.kind == RoutedPathKind::nvfp4_subwarp_m8);
-
-    // Metal -> rejected honestly
-    const auto ce_metal = compile_engine(make_spec(m4max, fx, models::qwen4::kDescriptor, w4a4_settings, false));
-    CHECK(!ce_metal.ok());
-    CHECK(ce_metal.error == BuildError::backend_unsupported_nvfp4);
+    // slim-4070ti: the HIP / SYCL / Metal backend matrix checks are removed with those backends.
 
     // 3. Negative contract faults
     {

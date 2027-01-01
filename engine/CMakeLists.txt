@@ -1334,7 +1334,9 @@ if(STRATA_BUILD_TESTS)
   target_compile_features(runtime_policy_test PRIVATE cxx_std_20)
   target_link_libraries(runtime_policy_test PRIVATE Threads::Threads)
   if(MSVC)
-    target_compile_options(runtime_policy_test PRIVATE /UNDEBUG)
+    # /utf-8: span_proposers.hpp has UTF-8 string literals; without it MSVC reads them
+    # as the system codepage (GBK on zh-CN) and fails with C2001/C1075.
+    target_compile_options(runtime_policy_test PRIVATE /UNDEBUG /utf-8)
   else()
     target_compile_options(runtime_policy_test PRIVATE -UNDEBUG)
   endif()

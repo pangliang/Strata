@@ -1,9 +1,6 @@
 #include "strata/execution/engine_builder.hpp"
 #include "strata/models/model_family.hpp"
 #include "backends/cuda/provider.hpp"
-#include "backends/hip/provider.hpp"
-#include "backends/metal/provider.hpp"
-#include "backends/sycl/provider.hpp"
 
 #include <cstdio>
 #include <cstdlib>
@@ -350,25 +347,7 @@ int main() {
         CHECK(EngineBuilder::validate_nvfp4_against_provider(c100, nv_w4a4));
         CHECK(!EngineBuilder::provider_supports_calibrated_w4a4(c100, nv_w4a4));
 
-        constexpr std::uint64_t kGiB = std::uint64_t{1} << 30;
-        const auto h1100 = hip_provider::to_provider_contract(
-            {"gfx1100", "AMD Radeon RX 7900 XTX", 96, 32, 24 * kGiB, false, true, 0x744c, 6, 1100});
-        const auto h1201 = hip_provider::to_provider_contract(
-            {"gfx1201", "AMD Radeon AI PRO R9700", 64, 32, 32 * kGiB, false, true, 0x7550, 7, 1201});
-        CHECK(EngineBuilder::validate_nvfp4_against_provider(h1100, nv_w4a4));
-        CHECK(h1100.supports_nvfp4_prefill_w4a8() && !h1100.supports_nvfp4_prefill_w4a4());
-        CHECK(EngineBuilder::validate_nvfp4_against_provider(h1201, nv_w4a4));
-        CHECK(!h1201.supports_nvfp4_prefill_w4a8() && !h1201.supports_nvfp4_prefill_w4a4());
-
-        const auto sycl_bmg = sycl_provider::to_provider_contract(
-            {"bmg-g21", 20, 16, 12 * kGiB, false, 65536, 1024, true});
-        CHECK(EngineBuilder::validate_nvfp4_against_provider(sycl_bmg, nv_w4a4));
-        CHECK(!sycl_bmg.supports_nvfp4_prefill_w4a8() && !sycl_bmg.supports_nvfp4_prefill_w4a4());
-
-        const auto metal_m4 = metal_provider::to_provider_contract(
-            {"apple-m4", 10, 32000000000ull, 24000000000ull, 0, 32768, 1024, true, true, true});
-        CHECK(!EngineBuilder::validate_nvfp4_against_provider(metal_m4, nv_w4a4));
-        CHECK(!metal_m4.supports_nvfp4_routed_decode());
+        // slim-4070ti: the HIP / SYCL / Metal provider matrix checks are removed with those backends.
     }
 
     std::printf("engine_builder_test passed\n");
