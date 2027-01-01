@@ -347,7 +347,7 @@ int main() {
         CHECK(EngineBuilder::validate_nvfp4_against_provider(c100, nv_w4a4));
         CHECK(!EngineBuilder::provider_supports_calibrated_w4a4(c100, nv_w4a4));
 
-        // slim-4070ti: the HIP / SYCL / Metal provider matrix checks are removed with those backends.
+        // slim-4070-ti-super: the HIP / SYCL / Metal provider matrix checks are removed with those backends.
     }
 
     std::printf("engine_builder_test passed\n");

@@ -41,7 +41,7 @@ if(STRATA_BUILD_TESTS)
   add_executable(kpack_path_test src/core/kpack_path_test.cpp)   # #5060: the package's kpack archives for ROCM_KPACK_PATH
   target_include_directories(kpack_path_test PRIVATE include)
   add_test(NAME kpack_path_test COMMAND kpack_path_test)
-  # slim-4070ti: amd_community_test / amd_community_test_dot_off are removed with the AMD backend
+  # slim-4070-ti-super: amd_community_test / amd_community_test_dot_off are removed with the AMD backend
   # (they load the deleted terminal/tools/hip rocBLAS tables).
   add_executable(gfx12_extra_test src/core/gfx12_extra_test.cpp src/core/arch_defaults.cpp)   # gfx12 extra defaults and their off switches
   target_include_directories(gfx12_extra_test PRIVATE include)

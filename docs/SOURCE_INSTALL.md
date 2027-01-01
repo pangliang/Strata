@@ -96,7 +96,7 @@ STRATA_PYTHON="$PWD/.venv/bin/python3" terminal/bin/strata monitor --url http://
 
 ## Mac, AMD and Intel cards
 
-Not supported by this branch (`slim-4070ti`): the Metal, HIP and SYCL engines are removed from the tree.
+Not supported by this branch (`slim-4070-ti-super`): the Metal, HIP and SYCL engines are removed from the tree.
 
 ## Two or three cards
 

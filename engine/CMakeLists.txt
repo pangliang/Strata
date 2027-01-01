@@ -1,4 +1,4 @@
-# Strata Engine - top-level build (slim-4070ti: NVIDIA CUDA only).
+# Strata Engine - top-level build (slim-4070-ti-super: NVIDIA CUDA only).
 #
 # This branch builds the CUDA engine (STRATA_ENABLE_CUDA), the CPU-only build, and the test
 # programs.  The AMD (HIP), Intel Arc (SYCL) and Apple (Metal) backends are removed.

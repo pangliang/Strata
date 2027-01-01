@@ -16,7 +16,7 @@ install does not need a source checkout or a startup `.bat` file.
 
 ## What you need
 
-This branch (`slim-4070ti`) builds the NVIDIA CUDA engine only, targeting the RTX 40 series (sm_89).
+This branch (`slim-4070-ti-super`) builds the NVIDIA CUDA engine only, targeting the RTX 40 series (sm_89).
 AMD, Intel and Apple hardware are not supported by this tree.
 
 | Computer | Guide |

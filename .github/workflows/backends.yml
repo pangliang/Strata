@@ -1,6 +1,6 @@
 name: Backend compile checks
 
-# Compile and link the engine (slim-4070ti: NVIDIA CUDA only) with a pinned toolchain, without a GPU: nothing is run, so a call into a kernel
+# Compile and link the engine (slim-4070-ti-super: NVIDIA CUDA only) with a pinned toolchain, without a GPU: nothing is run, so a call into a kernel
 # that only exists for another architecture (or an API a toolkit version dropped) fails here instead of on a user's machine.  Hardware runs are separate.
 #   CUDA 13.0             nvidia/cuda devel container   target strata (no MMQ, the default) (CMake preset cuda-compile)
 # ggml comes from the vendored engine/third_party/strata-ggml (frozen at llama.cpp's pin), the same tree the release builds use: nothing is downloaded.
@@ -55,7 +55,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # slim-4070ti: the RTX 40 series architecture only (sm_89)
+          # slim-4070-ti-super: the RTX 40 series architecture only (sm_89)
           - { cuda: '13.0', image: '13.0.2-devel-ubuntu24.04', archs: '89-real' }
     steps:
       - name: Tools

@@ -75,7 +75,7 @@ if(NEMOCHONK_HIP)
   message(STATUS "strata-nemochonk: HIP ${hip_VERSION} targets = ${CMAKE_HIP_ARCHITECTURES}")
 elseif(_nc_standalone AND NOT _nc_arch_user_set)
   if(CMAKE_CUDA_COMPILER_VERSION VERSION_GREATER_EQUAL "12.8")
-    # slim-4070ti: the sm_120a (Blackwell) kernels are removed from this tree; the list stops at sm_90
+    # slim-4070-ti-super: the sm_120a (Blackwell) kernels are removed from this tree; the list stops at sm_90
     set(_nc_target_cuda_archs "75;80;86;89;90")
   elseif(CMAKE_CUDA_COMPILER_VERSION VERSION_GREATER_EQUAL "12.0")
     set(_nc_target_cuda_archs "75;80;86;89;90")

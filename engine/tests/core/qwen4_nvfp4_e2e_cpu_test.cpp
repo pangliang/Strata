@@ -83,7 +83,7 @@ backends::ProviderContract cuda_contract(int cc, int sms) {
     return cuda_provider::to_provider_contract(prof);
 }
 
-// slim-4070ti: the HIP / SYCL / Metal provider contracts are removed with those backends.
+// slim-4070-ti-super: the HIP / SYCL / Metal provider contracts are removed with those backends.
 
 } // namespace
 
@@ -122,7 +122,7 @@ int main() {
     CHECK(!ce_sm100.all_layers_calibrated_w4a4);
     CHECK(ce_sm100.prefill_for(0)->kind == PrefillExpertKind::fused_int8);
 
-    // slim-4070ti: the HIP / SYCL / Metal backend matrix checks are removed with those backends.
+    // slim-4070-ti-super: the HIP / SYCL / Metal backend matrix checks are removed with those backends.
 
     // 3. Negative contract faults
     {

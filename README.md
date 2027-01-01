@@ -228,7 +228,7 @@ Follow the prompts to download and start a model. [Terminal guide](docs/TERMINAL
 
 ## Hardware
 
-This branch (`slim-4070ti`) builds the NVIDIA CUDA engine only, targeting the RTX 40 series (sm_89).
+This branch (`slim-4070-ti-super`) builds the NVIDIA CUDA engine only, targeting the RTX 40 series (sm_89).
 
 | Supported hardware | Guide |
 | --- | --- |

@@ -1,13 +1,13 @@
-# 4070 Ti Super 精简项目 (slim-4070ti 分支)
+# 4070 Ti Super 精简项目 (slim-4070-ti-super 分支)
 
 ## Context
 
 用户的显卡是 RTX 4070 Ti Super (Ada Lovelace, **sm_89**, 16GB 显存),Windows 11。
 Strata 项目支持 NVIDIA/AMD/Intel/Apple 多后端和多代 NVIDIA 架构,大量代码与该卡无关。
-目标:在新 git 分支 `slim-4070ti` 上剔除**肯定无关**的部分,得到一份面向 4 系列显卡的精简项目,**且必须能编译通过**(本机已有 CUDA 13.4 + CMake 3.27 + VS2022,可直接验证)。
+目标:在新 git 分支 `slim-4070-ti-super` 上剔除**肯定无关**的部分,得到一份面向 4 系列显卡的精简项目,**且必须能编译通过**(本机已有 CUDA 13.4 + CMake 3.27 + VS2022,可直接验证)。
 
 用户已确认:
-- 产出位置:当前仓库新分支 `slim-4070ti`
+- 产出位置:当前仓库新分支 `slim-4070-ti-super`
 - 剔除范围:AMD/Intel/Apple 后端 + 非 sm_89 的 NVIDIA 架构代码(模型家族全部保留,非 Windows 安装路径保留)
 - 验证要求:必须能编译
 
@@ -23,7 +23,7 @@ Strata 项目支持 NVIDIA/AMD/Intel/Apple 多后端和多代 NVIDIA 架构,大�
 ## Phase 0 — 建分支
 
 ```
-git checkout -b slim-4070ti
+git checkout -b slim-4070-ti-super
 ```
 
 ## Phase 1 — 剔除非 NVIDIA 后端(AMD HIP / Intel SYCL / Apple Metal)
@@ -105,4 +105,4 @@ git checkout -b slim-4070ti
 - **sm_120 引用清理是最 invasive 的部分**(`nv_defaults.cpp`、`generate.cpp` 等核心文件):逐处小步删除,每删一组就跑一次 cuda-compile,编译是硬门槛。
 - HIP 围栏文件(`*_hip.cuh` 等)被共享 .cu 引用:只删被 `#ifdef` 围栏的 include 行,删完立即编译验证。
 - 文档删除引发断链:`check_links.py` 兜底。
-- 分支策略:所有改动在 `slim-4070ti` 分支,main 保持完整;分 Phase 提交,便于回退。
+- 分支策略:所有改动在 `slim-4070-ti-super` 分支,main 保持完整;分 Phase 提交,便于回退。

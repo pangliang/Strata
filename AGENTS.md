@@ -1,6 +1,6 @@
 # AGENTS.md
 
-> **Branch note (`slim-4070ti`):** this branch is a slimmed tree for the RTX 40 series (NVIDIA Ada,
+> **Branch note (`slim-4070-ti-super`):** this branch is a slimmed tree for the RTX 40 series (NVIDIA Ada,
 > sm_89). The AMD (HIP), Intel (SYCL) and Apple (Metal) backends, the DGX Spark path and the
 > non-sm_89 NVIDIA architecture code are removed. Only the CUDA engine builds
 > (`cuda-compile` preset, sm_89). Statements below about AMD/Intel/Apple/Metal hardware, the

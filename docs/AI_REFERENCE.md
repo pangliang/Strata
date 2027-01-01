@@ -97,7 +97,7 @@ with the installed release's `strata launch --help` and a plan before a download
 Read the backend guide for the exact GPU, OS, model, quantization and feature combination. A supported GPU
 does not imply that every model or feature works on it.
 
-This branch (`slim-4070ti`) builds the NVIDIA CUDA engine only, targeting the RTX 40 series (sm_89).
+This branch (`slim-4070-ti-super`) builds the NVIDIA CUDA engine only, targeting the RTX 40 series (sm_89).
 The AMD (HIP), Intel (SYCL) and Apple (Metal) backends are removed from this tree.
 
 | Backend / hardware | Source |

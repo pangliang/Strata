@@ -849,7 +849,7 @@ __global__ void __launch_bounds__(kThreads) mla_fast_kernel(const DevArgs a) {
 
 #include "mla_latent_attn_tc.inc"
 
-// slim-4070ti: the AMD WMMA kernel (mla_latent_attn_wmma.inc) is removed.  In non-HIP builds that include
+// slim-4070-ti-super: the AMD WMMA kernel (mla_latent_attn_wmma.inc) is removed.  In non-HIP builds that include
 // provided an empty stub kernel and this smem size; keep both so the kVarWmma path compiles identically
 // (the kF16x2 cache type never reaches a real WMMA kernel in a CUDA build).
 __global__ void mla_wmma_kernel(const DevArgs) {}

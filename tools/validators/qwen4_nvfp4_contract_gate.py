@@ -166,7 +166,7 @@ def audit(repo: Path) -> tuple[list[str], list[str]]:
         if p.exists():
             check(EM_DASH not in read_text(p), f"{rel} contains forbidden em-dash (U+2014)")
 
-    # 10. (slim-4070ti: the Metal kStubManifest check is removed with the Metal backend.)
+    # 10. (slim-4070-ti-super: the Metal kStubManifest check is removed with the Metal backend.)
 
     # 11. Every header under backends/ and execution/ mentioning DeviceCapabilities pushes the macro.
     dc_headers = sorted(
